@@ -1,0 +1,25 @@
+{
+  "pipelines" :
+  [
+    {
+      "pipeline-path"   : "pipelines/sample.json",
+      "enabled"         : false
+    },
+    {
+      "pipeline-path"   : "pipelines/sample-alter.json",
+      "enabled"         : false
+    },
+    {
+      "pipeline-path"   : "pipelines/sample-compare.json",
+      "enabled"         : false
+    },
+    {
+      "pipeline-path"   : "pipelines/sample-merge.json",
+      "enabled"         : true
+    },
+    {
+      "pipeline-path"   : "pipelines/sample-diffusers.json",
+      "enabled"         : true
+    }
+  ]
+}

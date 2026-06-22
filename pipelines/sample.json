@@ -1,0 +1,132 @@
+{
+  "actions" : [
+    {
+      "command"         : "checkpoint-to-safetensors",
+      "enabled"         : false,
+      "checkpoint-path" : "path/to/checkpoint.pt",
+      "safetensors-path": "path/to/safe.safetensors"
+    },
+    {
+      "command"         : "diffusers-to-safetensors",
+      "enabled"         : true,
+      "diffusers-path"  : "path/to/diffusers/",
+      "component-paths" : 
+      [
+        "text_encoder/model.safetensors",
+        "unet/diffusion_pytorch_model.safetensors",
+        "vae/diffusion_pytorch_model.safetensors"
+      ],
+      "safetensors-path": "path/to/safe.safetensors"
+    },
+    {
+      "command"         : "safetensors-to-diffusers",
+      "enabled"         : false,
+      "diffusers-path"  : "path/to/diffusers/",
+      "component-paths" : 
+      [
+        "cond_stage_model/model.safetensors",
+        "model/diffusion_pytorch_model.safetensors",
+        "model_ema/diffusion_pytorch_model.safetensors",
+        "first_stage_model/diffusion_pytorch_model.safetensors"
+      ],
+      "safetensors-path": "path/to/safe.safetensors"
+    },
+    {
+      "command"         : "shards-to-unique",
+      "enabled"         : false,
+      "dir-path"        : "path/to/diffusers/unet/",
+      "file-path"       : "path/to/safe.safetensors"
+    },
+    {
+      "command"         : "copy-diffusers",
+      "enabled"         : false,
+      "src-path"        : "path/to/src-diffusers",
+      "dest-path"       : "path/to/dest-diffusers",
+      "type"            : "float16"
+    },
+    {
+      "command"         : "init-safetensors",
+      "enabled"         : false,
+      "diffusers-path"  : "path/to/diffusers",
+      "component-paths" : 
+      [
+        "text_encoder/model.safetensors",
+        "text_encoder_2/model.safetensors",
+        "unet/diffusion_pytorch_model.safetensors",
+        "vae/diffusion_pytorch_model.safetensors"
+      ],
+      "component-types" : 
+      [
+        "CLIPTextModel",
+        "CLIPTextModelWithProjection",
+        "UNet2DConditionModel",
+        "AutoencoderKL"
+      ]
+    },
+    {
+      "command"         : "check-limits",
+      "enabled"         : false,
+      "safe-path"       : "path/to/safe.safetensors",
+      "report-file-path": "path/to/report.csv"
+    },
+    {
+      "command"         : "compare-safetensors",
+      "enabled"         : false,
+      "model-paths"     : 
+      [
+        "path/to/safe-1.safetensors",
+        "path/to/safe-2.safetensors"
+      ],
+      "report-file-path": "path/to/report.csv",
+      "filter-keys"     : [],
+      "separator"       : "@"
+    },
+    {
+      "command"         : "extract-keys",
+      "enabled"         : false,
+      "safetensors-path": "path/to/safe.safetensors",
+      "report-file-path": "path/to/keys.json"
+    },
+    {
+      "command"         : "check-coverage",
+      "enabled"         : false,
+      "safetensors-path": "path/to/safe.safetensors",
+      "filter-keys-path": "path/to/filter-keys.json",
+      "report-file-path": "path/to/check.json"
+    },
+    {
+      "command"         : "compare-tensors",
+      "enabled"         : true,
+      "safe-a-path"     : "path/to/a.safetensors",
+      "safe-b-path"     : "path/to/b.safetensors",
+      "report-file-path": "path/to/report.json"
+    },
+    {
+      "command"         : "remove-tensors",
+      "enabled"         : true,
+      "src-path"        : "path/to/src.safetensors",
+      "keys-path"       : "input/remove.json",
+      "dest-path"       : "path/to/dest.safetensors"
+    },
+    {
+      "command"         : "alter-tensors",
+      "enabled"         : false,
+      "src-path"        : "path/to/src.safetensors",
+      "rules-path"      : "input/rules.json",
+      "dest-path"       : "path/to/dest.safetensors"
+    },
+    {
+      "command"         : "remove-nans",
+      "enabled"         : false,
+      "src-path"        : "path/to/src.safetensors",
+      "dest-path"       : "path/to/dest.safetensors"
+    },
+    {
+      "command"         : "diffusers-with-lora",
+      "enabled"         : false,
+      "base-path"       : "path/to/base",
+      "lora-path"       : "path/to/lora",
+      "dest-path"       : "path/to/dest"
+    }
+  ]
+}

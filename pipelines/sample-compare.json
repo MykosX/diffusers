@@ -1,0 +1,53 @@
+{
+  "actions" :
+  [
+    {
+      "command"         : "compare-safetensors",
+      "enabled"         : true,
+      "model-paths"     : 
+      [
+        "d:/tools/ai/sd-xl/Raelina/Raemu-1/text_encoder/model.safetensors",
+        "d:/tools/ai/sd-xl/Raelina/diff-impr/text_encoder/model.safetensors"
+      ],
+      "report-file-path": "output/text-encoder.csv",
+      "filter-keys"     : [],
+      "separator"       : "@"
+    },
+    {
+      "command"         : "compare-safetensors",
+      "enabled"         : true,
+      "model-paths"     : 
+      [
+        "d:/tools/ai/sd-xl/Raelina/Raemu-1/text_encoder_2/model.safetensors",
+        "d:/tools/ai/sd-xl/Raelina/diff-impr/text_encoder_2/model.safetensors"
+      ],
+      "report-file-path": "output/text-encoder-2.csv",
+      "filter-keys"     : [],
+      "separator"       : "@"
+    },
+    {
+      "command"         : "compare-safetensors",
+      "enabled"         : true,
+      "model-paths"     : 
+      [
+        "d:/tools/ai/sd-xl/Raelina/Raemu-1/unet/diffusion_pytorch_model.safetensors",
+        "d:/tools/ai/sd-xl/Raelina/diff-impr/unet/diffusion_pytorch_model.safetensors"
+      ],
+      "report-file-path": "output/unet.csv",
+      "filter-keys"     : [],
+      "separator"       : "@"
+    },
+    {
+      "command"         : "compare-safetensors",
+      "enabled"         : true,
+      "model-paths"     : 
+      [
+        "d:/tools/ai/sd-xl/Raelina/Raemu-1/vae/diffusion_pytorch_model.safetensors",
+        "d:/tools/ai/sd-xl/Raelina/diff-impr/vae/diffusion_pytorch_model.safetensors"
+      ],
+      "report-file-path": "output/vae.csv",
+      "filter-keys"     : [],
+      "separator"       : "@"
+    }
+  ]
+}

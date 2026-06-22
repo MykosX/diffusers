@@ -1,0 +1,840 @@
+[
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.embeddings.position_embedding.*",
+    "replace-key"   : "text_encoder.text_model.embeddings.position_embedding.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.embeddings.token_embedding.*",
+    "replace-key"   : "text_encoder.text_model.embeddings.token_embedding.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.encoder.layers.*.layer_norm1.*",
+    "replace-key"   : "text_encoder.text_model.encoder.layers.*.layer_norm1.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.encoder.layers.*.layer_norm2.*",
+    "replace-key"   : "text_encoder.text_model.encoder.layers.*.layer_norm2.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.encoder.layers.*.mlp.*.*",
+    "replace-key"   : "text_encoder.text_model.encoder.layers.*.mlp.*.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.encoder.layers.*.self_attn.*.*",
+    "replace-key"   : "text_encoder.text_model.encoder.layers.*.self_attn.*.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.0.transformer.text_model.final_layer_norm.*",
+    "replace-key"   : "text_encoder.text_model.final_layer_norm.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.positional_embedding",
+    "replace-key"   : "text_encoder_2.text_model.embeddings.position_embedding.weight"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.token_embedding.weight",
+    "replace-key"   : "text_encoder_2.text_model.embeddings.token_embedding.weight"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.ln_1.*",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.layer_norm1.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.ln_2.*",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.layer_norm2.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.mlp.c_fc.*",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.mlp.fc1.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.mlp.c_proj.*",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.mlp.fc2.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.attn.out_proj.*",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.self_attn.out_proj.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.attn.in_proj_weight",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.self_attn.<command>.weight",
+    "command"       : "{'q_proj': tensor[:tensor.shape[0]//3, :], 'k_proj': tensor[tensor.shape[0]//3:2*tensor.shape[0]//3, :], 'v_proj': tensor[2*tensor.shape[0]//3:, :]}"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.transformer.resblocks.*.attn.in_proj_bias",
+    "replace-key"   : "text_encoder_2.text_model.encoder.layers.*.self_attn.<command>.bias",
+    "command"       : "{'q_proj': tensor[:tensor.shape[0]//3], 'k_proj': tensor[tensor.shape[0]//3:2*tensor.shape[0]//3], 'v_proj': tensor[2*tensor.shape[0]//3:]}"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.ln_final.*",
+    "replace-key"   : "text_encoder_2.text_model.final_layer_norm.*"
+  },
+  {
+    "find-key"      : "conditioner.embedders.1.model.text_projection",
+    "replace-key"   : "text_encoder_2.text_projection.weight"
+  },
+  {
+    "find-key"      : "model.diffusion_model.label_emb.0.0.*",
+    "replace-key"   : "unet.add_embedding.linear_1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.label_emb.0.2.*",
+    "replace-key"   : "unet.add_embedding.linear_2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.0.0.*",
+    "replace-key"   : "unet.conv_in.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.out.0.*",
+    "replace-key"   : "unet.conv_norm_out.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.out.2.*",
+    "replace-key"   : "unet.conv_out.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.3.0.op.*",
+    "replace-key"   : "unet.down_blocks.0.downsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.1.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.1.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.1.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.1.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.1.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.2.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.2.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.2.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.2.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.2.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.0.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.1.*.*",
+    "replace-key"   : "unet.down_blocks.1.attentions.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.down_blocks.1.attentions.0.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.1.*.*",
+    "replace-key"   : "unet.down_blocks.1.attentions.1.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.down_blocks.1.attentions.1.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.6.0.op.*",
+    "replace-key"   : "unet.down_blocks.1.downsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.skip_connection.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.4.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.5.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.1.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.1.*.*",
+    "replace-key"   : "unet.down_blocks.2.attentions.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.down_blocks.2.attentions.0.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.1.*.*",
+    "replace-key"   : "unet.down_blocks.2.attentions.1.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.down_blocks.2.attentions.1.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.skip_connection.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.7.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.0.in_layers.2.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.0.out_layers.3.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.0.in_layers.0.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.0.out_layers.0.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.input_blocks.8.0.emb_layers.1.*",
+    "replace-key"   : "unet.down_blocks.2.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.1.*.*",
+    "replace-key"   : "unet.mid_block.attentions.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.mid_block.attentions.0.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.0.in_layers.2.*",
+    "replace-key"   : "unet.mid_block.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.0.out_layers.3.*",
+    "replace-key"   : "unet.mid_block.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.0.in_layers.0.*",
+    "replace-key"   : "unet.mid_block.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.0.out_layers.0.*",
+    "replace-key"   : "unet.mid_block.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.0.emb_layers.1.*",
+    "replace-key"   : "unet.mid_block.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.2.in_layers.2.*",
+    "replace-key"   : "unet.mid_block.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.2.out_layers.3.*",
+    "replace-key"   : "unet.mid_block.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.2.in_layers.0.*",
+    "replace-key"   : "unet.mid_block.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.2.out_layers.0.*",
+    "replace-key"   : "unet.mid_block.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.middle_block.2.emb_layers.1.*",
+    "replace-key"   : "unet.mid_block.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.time_embed.0.*",
+    "replace-key"   : "unet.time_embedding.linear_1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.time_embed.2.*",
+    "replace-key"   : "unet.time_embedding.linear_2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.1.*.*",
+    "replace-key"   : "unet.up_blocks.0.attentions.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.0.attentions.0.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.1.*.*",
+    "replace-key"   : "unet.up_blocks.0.attentions.1.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.0.attentions.1.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.1.*.*",
+    "replace-key"   : "unet.up_blocks.0.attentions.2.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.0.attentions.2.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.0.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.1.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.0.resnets.2.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.2.2.*.*",
+    "replace-key"   : "unet.up_blocks.0.upsamplers.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.1.*.*",
+    "replace-key"   : "unet.up_blocks.1.attentions.0.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.1.attentions.0.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.1.*.*",
+    "replace-key"   : "unet.up_blocks.1.attentions.1.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.1.attentions.1.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.1.*.*",
+    "replace-key"   : "unet.up_blocks.1.attentions.2.*.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.1.transformer_blocks.*.**",
+    "replace-key"   : "unet.up_blocks.1.attentions.2.transformer_blocks.*.**"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.3.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.4.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.1.resnets.2.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.5.2.conv.*",
+    "replace-key"   : "unet.up_blocks.1.upsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.6.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.0.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.7.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.1.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.in_layers.2.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.conv1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.out_layers.3.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.conv2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.skip_connection.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.in_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.norm1.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.out_layers.0.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.norm2.*"
+  },
+  {
+    "find-key"      : "model.diffusion_model.output_blocks.8.0.emb_layers.1.*",
+    "replace-key"   : "unet.up_blocks.2.resnets.2.time_emb_proj.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.conv_in.*",
+    "replace-key"   : "vae.decoder.conv_in.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.norm_out.*",
+    "replace-key"   : "vae.decoder.conv_norm_out.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.conv_out.*",
+    "replace-key"   : "vae.decoder.conv_out.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.norm.*",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.group_norm.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.k.bias",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_k.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.k.weight",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_k.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.proj_out.bias",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_out.0.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.proj_out.weight",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_out.0.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.q.bias",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_q.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.q.weight",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_q.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.v.bias",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_v.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.attn_1.v.weight",
+    "replace-key"   : "vae.decoder.mid_block.attentions.0.to_v.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.block_1.**",
+    "replace-key"   : "vae.decoder.mid_block.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.mid.block_2.**",
+    "replace-key"   : "vae.decoder.mid_block.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.3.block.0.**",
+    "replace-key"   : "vae.decoder.up_blocks.0.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.3.block.1.**",
+    "replace-key"   : "vae.decoder.up_blocks.0.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.3.block.2.**",
+    "replace-key"   : "vae.decoder.up_blocks.0.resnets.2.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.3.upsample.conv.*",
+    "replace-key"   : "vae.decoder.up_blocks.0.upsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.2.block.0.**",
+    "replace-key"   : "vae.decoder.up_blocks.1.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.2.block.1.**",
+    "replace-key"   : "vae.decoder.up_blocks.1.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.2.block.2.**",
+    "replace-key"   : "vae.decoder.up_blocks.1.resnets.2.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.2.upsample.conv.*",
+    "replace-key"   : "vae.decoder.up_blocks.1.upsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.1.block.0.nin_shortcut.*",
+    "replace-key"   : "vae.decoder.up_blocks.2.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.1.block.0.**",
+    "replace-key"   : "vae.decoder.up_blocks.2.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.1.block.1.**",
+    "replace-key"   : "vae.decoder.up_blocks.2.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.1.block.2.**",
+    "replace-key"   : "vae.decoder.up_blocks.2.resnets.2.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.1.upsample.conv.*",
+    "replace-key"   : "vae.decoder.up_blocks.2.upsamplers.0.conv.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.0.block.0.nin_shortcut.*",
+    "replace-key"   : "vae.decoder.up_blocks.3.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.0.block.0.**",
+    "replace-key"   : "vae.decoder.up_blocks.3.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.0.block.1.**",
+    "replace-key"   : "vae.decoder.up_blocks.3.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.decoder.up.0.block.2.**",
+    "replace-key"   : "vae.decoder.up_blocks.3.resnets.2.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.conv_in.*",
+    "replace-key"   : "vae.encoder.conv_in.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.norm_out.*",
+    "replace-key"   : "vae.encoder.conv_norm_out.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.conv_out.*",
+    "replace-key"   : "vae.encoder.conv_out.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.0.downsample.**",
+    "replace-key"   : "vae.encoder.down_blocks.0.downsamplers.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.0.block.0.**",
+    "replace-key"   : "vae.encoder.down_blocks.0.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.0.block.1.**",
+    "replace-key"   : "vae.encoder.down_blocks.0.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.1.downsample.**",
+    "replace-key"   : "vae.encoder.down_blocks.1.downsamplers.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.1.block.0.nin_shortcut.*",
+    "replace-key"   : "vae.encoder.down_blocks.1.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.1.block.0.**",
+    "replace-key"   : "vae.encoder.down_blocks.1.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.1.block.1.**",
+    "replace-key"   : "vae.encoder.down_blocks.1.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.2.downsample.**",
+    "replace-key"   : "vae.encoder.down_blocks.2.downsamplers.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.2.block.0.nin_shortcut.*",
+    "replace-key"   : "vae.encoder.down_blocks.2.resnets.0.conv_shortcut.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.2.block.0.**",
+    "replace-key"   : "vae.encoder.down_blocks.2.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.2.block.1.**",
+    "replace-key"   : "vae.encoder.down_blocks.2.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.3.block.0.**",
+    "replace-key"   : "vae.encoder.down_blocks.3.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.down.3.block.1.**",
+    "replace-key"   : "vae.encoder.down_blocks.3.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.norm.*",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.group_norm.*"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.k.bias",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_k.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.k.weight",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_k.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.proj_out.bias",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_out.0.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.proj_out.weight",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_out.0.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.q.bias",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_q.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.q.weight",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_q.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.v.bias",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_v.bias"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.attn_1.v.weight",
+    "replace-key"   : "vae.encoder.mid_block.attentions.0.to_v.<command>",
+    "command"       : "{'weight' : tensor.view(tensor.size(0), tensor.size(1))}"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.block_1.**",
+    "replace-key"   : "vae.encoder.mid_block.resnets.0.**"
+  },
+  {
+    "find-key"      : "first_stage_model.encoder.mid.block_2.**",
+    "replace-key"   : "vae.encoder.mid_block.resnets.1.**"
+  },
+  {
+    "find-key"      : "first_stage_model.post_quant_conv.*",
+    "replace-key"   : "vae.post_quant_conv.*"
+  },
+  {
+    "find-key"      : "first_stage_model.quant_conv.*",
+    "replace-key"   : "vae.quant_conv.*"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "actions" :
+  [
+    {
+      "command"         : "copy-diffusers",
+      "enabled"         : true,
+      "src-path"        : "/safe/diffusers/done/test/ori-yy",
+      "dest-path"       : "/safe/diffusers/done/test/ori-xx",
+      "type"            : "float16"
+    },
+    {
+      "command"         : "check-limits",
+      "enabled"         : true,
+      "safe-path"       : "/safe/diffusers/done/test/ori-yy/text_encoder/model.safetensors",
+      "report-file-path": "output/text-encoder-limits.csv"
+    },
+    {
+      "command"         : "check-limits",
+      "enabled"         : true,
+      "safe-path"       : "/safe/diffusers/done/test/ori-yy/text_encoder_2/model.safetensors",
+      "report-file-path": "output/text-encoder-2-limits.csv"
+    },
+    {
+      "command"         : "check-limits",
+      "enabled"         : true,
+      "safe-path"       : "/safe/diffusers/done/test/ori-yy/unet/diffusion_pytorch_model.safetensors",
+      "report-file-path": "output/unet-limits.csv"
+    },
+    {
+      "command"         : "check-limits",
+      "enabled"         : true,
+      "safe-path"       : "/safe/diffusers/done/test/ori-yy/vae/diffusion_pytorch_model.safetensors",
+      "report-file-path": "output/vae-limits.csv"
+    }
+  ]
+}

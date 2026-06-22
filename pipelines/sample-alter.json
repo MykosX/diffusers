@@ -1,0 +1,37 @@
+{
+  "actions" :
+  [
+    {
+      "command"         : "extract-keys",
+      "enabled"         : false,
+      "safetensors-path": "d:/tools/ai/sd-xl/shortlist/work/work.safetensors",
+      "report-file-path": "d:/tools/ai/sd-xl/shortlist/work/work.safetensors.json"
+    },
+    {
+      "command"         : "remove-nans",
+      "enabled"         : false,
+      "src-path"        : "d:/tools/ai/sd-xl/Raelina/diff-impr/text_encoder/model.safetensors",
+      "dest-path"       : "d:/tools/ai/sd-xl/Raelina/diff-impr/text_encoder/modelx.safetensors"
+    },
+    {
+      "command"         : "alter-tensors",
+      "enabled"         : true,
+      "src-path"        : "d:/tools/ai/sd-xl/shortlist/work/work.safetensors",
+      "rules-path"      : "input/xl-convert.json",
+      "dest-path"       : "d:/tools/ai/sd-xl/shortlist/work/work-x.safetensors"
+    },
+    {
+      "command"         : "safetensors-to-diffusers",
+      "enabled"         : true,
+      "diffusers-path"  : "d:/tools/ai/sd-xl/Raelina/diff-impr",
+      "component-paths" : 
+      [
+        "text_encoder/model.safetensors",
+        "text_encoder_2/model.safetensors",
+        "unet/diffusion_pytorch_model.safetensors",
+        "vae/diffusion_pytorch_model.safetensors"
+      ],
+      "safetensors-path": "d:/tools/ai/sd-xl/shortlist/work/work-x.safetensors"
+    }
+  ]
+}

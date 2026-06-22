@@ -1,0 +1,41 @@
+{
+  "actions" :
+  [
+    {
+      "command"         : "sum-tensors",
+      "enabled"         : true,
+      "model-path-a"    : "/safe/diffusers/done/sources/ori-02/text_encoder/model.safetensors",
+      "model-path-b"    : "/safe/diffusers/done/sources/ori-12/text_encoder/model.safetensors",
+      "dest-path"       : "/safe/diffusers/done/test/ori-yy/text_encoder/model.safetensors",
+      "scale"           : 0.50,
+      "mode"            : "slerp"
+    },
+    {
+      "command"         : "sum-tensors",
+      "enabled"         : true,
+      "model-path-a"    : "/safe/diffusers/done/sources/ori-02/text_encoder_2/model.safetensors",
+      "model-path-b"    : "/safe/diffusers/done/sources/ori-12/text_encoder_2/model.safetensors",
+      "dest-path"       : "/safe/diffusers/done/test/ori-yy/text_encoder_2/model.safetensors",
+      "scale"           : 0.50,
+      "mode"            : "slerp"
+    },
+    {
+      "command"         : "sum-tensors",
+      "enabled"         : true,
+      "model-path-a"    : "/safe/diffusers/done/sources/ori-02/unet/diffusion_pytorch_model.safetensors",
+      "model-path-b"    : "/safe/diffusers/done/sources/ori-12/unet/diffusion_pytorch_model.safetensors",
+      "dest-path"       : "/safe/diffusers/done/test/ori-yy/unet/diffusion_pytorch_model.safetensors",
+      "scale"           : 0.50,
+      "mode"            : "slerp"
+    },
+    {
+      "command"         : "sum-tensors",
+      "enabled"         : true,
+      "model-path-a"    : "/safe/diffusers/done/sources/ori-02/vae/diffusion_pytorch_model.safetensors",
+      "model-path-b"    : "/safe/diffusers/done/sources/ori-12/vae/diffusion_pytorch_model.safetensors",
+      "dest-path"       : "/safe/diffusers/done/test/ori-yy/vae/diffusion_pytorch_model.safetensors",
+      "scale"           : 0.50,
+      "mode"            : "slerp"
+    }
+  ]
+}
